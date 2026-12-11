@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Orb · LiveKit Agents</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main class="stage">
+      <header class="bar">
+        <div class="title">The Orb <span class="sub">LiveKit Agents · self-hosted voice stack</span></div>
+        <div class="brain" id="brain" hidden>
+          <span class="label">brain</span>
+          <div class="seg" id="brainSeg"></div>
+        </div>
+      </header>
+
+      <section class="center">
+        <div class="orb" id="orb" data-state="off"><div class="core"></div></div>
+        <div class="state" id="state">not connected</div>
+        <button class="go" id="go">Talk to the Orb</button>
+      </section>
+
+      <aside class="hud" id="hud">
+        <h2>Voice-to-voice latency</h2>
+        <div class="big"><span id="total">—</span><small>ms</small></div>
+        <div class="stack" id="stack">
+          <div class="seg eou" style="--w:0"></div><div class="seg llm" style="--w:0"></div><div class="seg tts" style="--w:0"></div>
+        </div>
+        <dl class="legend">
+          <div><dt class="eou">end of turn</dt><dd id="eou">—</dd></div>
+          <div><dt class="llm">LLM first sentence</dt><dd id="ttft">—</dd></div>
+          <div><dt class="tts">TTS first audio</dt><dd id="ttfb">—</dd></div>
+        </dl>
+        <div class="spark" id="spark"></div>
+        <p class="model" id="model"></p>
+      </aside>
+
+      <section class="transcript" id="transcript"></section>
+
+      <footer class="stackline">
+        WebRTC via <b>livekit-server</b> (local) · STT <b>faster-whisper</b> · TTS <b>Chatterbox</b> · turn detection <b>LiveKit EOU model</b> · lights <b>Crystal Orb</b>
+      </footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
